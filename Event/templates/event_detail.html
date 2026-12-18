@@ -7,7 +7,7 @@
     <p><strong>Criador:</strong> {{ event.author }}</p>
     <h1>Tickets</h1>
     <ul>
-        {% for ticket in event.ticket_formset.all %}
+        {% for ticket in ticket_formset %}
             <li>{{ ticket.name }} - {{ ticket.price }}</li>
         {% empty %}
             <li>Nenhum ticket disponível.</li>

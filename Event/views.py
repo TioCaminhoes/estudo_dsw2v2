@@ -45,7 +45,7 @@ class EventListView(ListView):
     def get_queryset(self):
         return Event.objects.filter(date__gte=timezone.now()).order_by('date')
 
-class EventDetailView(LoginRequiredMixin, DetailView):
+class EventDetailView(LoginRequiredMixin, TicketFormSetMixin, DetailView):
     model = Event
     template_name = 'event_detail.html'
     context_object_name = 'event'
