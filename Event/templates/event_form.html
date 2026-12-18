@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Formulário de Evento</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <h2>Tickets</h2>
+        {{ ticket_formset.management_form }}
+        {{ ticket_formset.non_form_errors }}
+        {% for form in ticket_formset %}
+            {{ form.as_p }}
+        {% endfor %}
+        <button type="submit">Salvar</button>
+    </form>
+{% endblock %}

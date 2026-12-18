@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Detalhes do Evento</h1>
+    <p><strong>Nome:</strong> {{ event.title }}</p>
+    <p><strong>Data:</strong> {{ event.date }}</p>
+    <p><strong>Criador:</strong> {{ event.author }}</p>
+    <h1>Tickets</h1>
+    <ul>
+        {% for ticket in event.ticket_formset.all %}
+            <li>{{ ticket.name }} - {{ ticket.price }}</li>
+        {% empty %}
+            <li>Nenhum ticket disponível.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

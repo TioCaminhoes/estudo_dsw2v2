@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Confirmação de Exclusão</h1>
+    <p>Tem certeza de que deseja excluir o evento "{{ event.title }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Excluir</button>
+        <a href="{% url 'event_detail' event.pk %}">Cancelar</a>
+    </form>
+{% endblock %}
